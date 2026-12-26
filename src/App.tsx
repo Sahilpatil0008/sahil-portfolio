@@ -65,7 +65,7 @@ function Hero() {
           internship.
         </p>
         <div className="actions">
-          <a className="button" href={person.resume} download>
+          <a className="button" href={person.resume} download="Sahil-Patil-Resume.pdf">
             Download resume
           </a>
           <a className="button button-quiet" href="#contact">
@@ -194,11 +194,19 @@ function Contact() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(person.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      location.href = `mailto:${person.email}`;
+      // Embedded pages (Streamlit) may not use the clipboard API, so copy the old way
+      const box = document.createElement("textarea");
+      box.value = person.email;
+      box.style.cssText = "position:fixed;opacity:0";
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand("copy");
+      box.remove();
+      if (!ok) return;
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
@@ -212,7 +220,7 @@ function Contact() {
             <button className="button" onClick={copy}>
               <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
             </button>
-            <a className="button button-quiet" href={person.resume} download>
+            <a className="button button-quiet" href={person.resume} download="Sahil-Patil-Resume.pdf">
               Download resume
             </a>
           </div>
@@ -256,6 +264,19 @@ export default function App() {
       });
     });
     return () => mm.revert();
+  }, []);
+
+  // Inside Streamlit's frame, "#work" links would load the outer page, so scroll by hand
+  useEffect(() => {
+    if (window.self === window.top) return;
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      e.preventDefault();
+      document.getElementById(link.getAttribute("href")!.slice(1))?.scrollIntoView();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   useEffect(() => {

@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 const SHOTS = [
-  { id: "groups", label: "Groups", alt: "Group stage page with tables for groups A to F, showing points, goal difference and form" },
-  { id: "bracket", label: "Bracket", alt: "Knockout bracket page listing the teams that advance from each group" },
-  { id: "stats", label: "Stats", alt: "Statistics page with the golden boot table and top assists" },
+  { id: "groups", src: "/work/fifa-groups.webp", label: "Groups", alt: "Group stage page with tables for groups A to F, showing points, goal difference and form" },
+  { id: "bracket", src: "/work/fifa-bracket.webp", label: "Bracket", alt: "Knockout bracket page listing the teams that advance from each group" },
+  { id: "stats", src: "/work/fifa-stats.webp", label: "Stats", alt: "Statistics page with the golden boot table and top assists" },
 ];
 
 export default function Screens() {
@@ -14,7 +14,7 @@ export default function Screens() {
         {SHOTS.map((s, n) => (
           <img
             key={s.id}
-            src={`/work/fifa-${s.id}.webp`}
+            src={s.src}
             alt={s.alt}
             width={1920}
             height={1200}

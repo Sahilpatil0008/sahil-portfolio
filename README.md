@@ -17,6 +17,19 @@ React, TypeScript, Vite, Three.js and GSAP. The robot is modelled in code, so th
 - **Colours and layout:** `src/styles.css` (the colours are at the top)
 - **Robot:** `src/robot/createRobot.ts` (body) and `src/robot/faces.ts` (screen)
 
-## Put it online (Netlify)
+## Streamlit version
+
+`streamlit_app.py` shows the built site full-screen. After changing the site, rebuild the file it reads and commit it:
+
+    npm run build:streamlit
+
+To run it locally:
+
+    pip install -r requirements.txt
+    streamlit run streamlit_app.py
+
+On [Streamlit Community Cloud](https://share.streamlit.io), choose this repository and set the main file to `streamlit_app.py`.
+
+## Put it online as a normal website (Netlify)
 
 Import the GitHub repository. Build command `npm run build`, publish directory `dist`.
