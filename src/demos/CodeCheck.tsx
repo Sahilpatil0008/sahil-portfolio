@@ -117,7 +117,7 @@ export default function CodeCheck() {
           ))}
         </ul>
         <p className="demo-note">
-          Try it: the code is editable. This is a five-rule sample made for this page; the real project runs 44.
+          Try it: the code is editable. This is a five-rule sample made for this page. For the full engine, open the live app.
         </p>
       </div>
     </div>

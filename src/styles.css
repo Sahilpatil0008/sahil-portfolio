@@ -279,7 +279,7 @@ img {
   --btn-text: #084a31;
   --focus: #f0fbf4;
 }
-[data-project="pricing"] {
+[data-project="moni"] {
   --panel: var(--mustard);
   --panel-ink: #0b2b30;
   --btn: #0b2b30;
@@ -434,10 +434,9 @@ img {
   margin-top: 12px;
 }
 
-/* FIFA screens */
+/* App screenshots */
 .screens-frame {
   overflow: hidden;
-  aspect-ratio: 16 / 10;
   border-radius: 14px;
   background: #0b0d12;
 }
@@ -466,109 +465,6 @@ img {
 .screens-tabs button[aria-pressed="true"] {
   background: var(--panel-ink);
   color: var(--panel);
-}
-
-/* Pricing sample */
-.haggle {
-  padding: clamp(20px, 3vw, 40px);
-  border-radius: 16px;
-  background: #fff3d3;
-}
-.haggle-items {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.haggle-items button {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 12px;
-  padding: 12px 16px;
-  border: 2px solid #0b2b3040;
-  border-radius: 10px;
-  background: none;
-  font-weight: 650;
-  text-align: left;
-}
-.haggle-items button span {
-  font-weight: 450;
-  font-variant-numeric: tabular-nums;
-}
-.haggle-items button[aria-pressed="true"] {
-  border-color: #0b2b30;
-  background: #fff;
-}
-.haggle-offer {
-  display: block;
-  margin-top: 32px;
-  font-weight: 650;
-}
-.haggle-offer output {
-  display: block;
-  font: 850 clamp(2.8rem, 6vw, 5rem) / 1.05 var(--display);
-  font-stretch: 110%;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.haggle-track {
-  position: relative;
-  display: block;
-  height: 48px;
-  margin-top: 12px;
-}
-.haggle-track::before,
-.haggle-track i {
-  content: "";
-  position: absolute;
-  top: 17px;
-  height: 14px;
-  border-radius: 7px;
-}
-.haggle-track::before {
-  inset-inline: 0;
-  background: #0b2b3026;
-}
-.haggle-track i {
-  background: #178a5e;
-  transition: left 0.3s, right 0.3s;
-}
-.haggle-track input {
-  position: absolute;
-  left: -16px;
-  width: calc(100% + 32px);
-  height: 48px;
-  margin: 0;
-  appearance: none;
-  background: none;
-  cursor: grab;
-}
-.haggle-track input::-webkit-slider-thumb {
-  appearance: none;
-  width: 32px;
-  height: 32px;
-  border: 4px solid #fff3d3;
-  border-radius: 50%;
-  background: #0b2b30;
-}
-.haggle-track input::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border: 4px solid #fff3d3;
-  border-radius: 50%;
-  background: #0b2b30;
-}
-.haggle-reply {
-  margin: 14px 0 22px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: #0b2b30;
-  color: #fff3d3;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-[data-state="deal"] .haggle-reply {
-  background: #0d6544;
 }
 
 /* Skills */
@@ -805,9 +701,6 @@ img {
   }
   .check-editor {
     font-size: 0.8125rem;
-  }
-  .haggle-items {
-    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {

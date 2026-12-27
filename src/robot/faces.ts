@@ -1,7 +1,7 @@
 // The robot's face is a small dot-matrix screen. Each face is drawn as ordinary
 // 2D shapes on a tiny canvas, then every pixel becomes one glowing dot.
 
-export type FaceName = "eyes" | "happy" | "tree" | "ball" | "price";
+export type FaceName = "eyes" | "happy" | "tree" | "ball" | "voice";
 
 export const COLS = 44;
 export const ROWS = 30;
@@ -109,32 +109,25 @@ function ball(c: Ctx, s: FaceState) {
   c.stroke();
 }
 
-function price(c: Ctx, s: FaceState) {
-  // Rupee sign
-  c.lineWidth = 2.2;
+function voice(c: Ctx, s: FaceState) {
+  // A speech bubble with a voice playing inside it
+  c.lineWidth = 2;
   c.beginPath();
-  c.moveTo(8, 6);
-  c.lineTo(20, 6);
-  c.moveTo(8, 11);
-  c.lineTo(20, 11);
-  c.moveTo(8, 6);
-  c.bezierCurveTo(20, 5, 20, 16, 8, 16);
-  c.lineTo(17, 25);
+  c.roundRect(4, 3, 36, 20, 6);
   c.stroke();
-  // Offer sliding into the accepted range
-  c.globalAlpha = 0.35;
-  c.fillRect(30, 4, 4, 22);
-  c.globalAlpha = 1;
-  c.fillRect(30, 10, 4, 8);
-  const y = 14 + Math.cos(s.t * 1.8) * 9 * Math.max(0.15, 1 - s.t * 0.18);
   c.beginPath();
-  c.moveTo(35.5, y);
-  c.lineTo(40, y - 3);
-  c.lineTo(40, y + 3);
+  c.moveTo(11, 23);
+  c.lineTo(11, 28.5);
+  c.lineTo(18, 23);
   c.fill();
+  for (let i = 0; i < 7; i++) {
+    const swell = 1 - Math.abs(i - 3) * 0.17;
+    const h = 2.5 + 9 * swell * Math.abs(Math.sin(s.t * 4 + i * 1.3));
+    c.fillRect(9.5 + i * 4, 13 - h / 2, 2, h);
+  }
 }
 
-const FACES: Record<FaceName, (c: Ctx, s: FaceState) => void> = { eyes, happy, tree, ball, price };
+const FACES: Record<FaceName, (c: Ctx, s: FaceState) => void> = { eyes, happy, tree, ball, voice };
 
 export function createScreen() {
   const small = document.createElement("canvas");

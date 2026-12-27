@@ -4,8 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { internships, person, projectOrder, projects, skills, type ProjectId } from "./content";
 import { RobotSlot, RobotStage, useRobot } from "./robot/RobotStage";
 import CodeCheck from "./demos/CodeCheck";
-import Haggle from "./demos/Haggle";
-import Screens from "./demos/Screens";
+import Screens, { fifaShots, moniShots } from "./demos/Screens";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,7 +172,7 @@ function About() {
         </p>
         <p>
           I’m in the final year of a B.Tech in Artificial Intelligence and Machine Learning at JSPM University, Pune (2023 to 2027). My
-          projects run from a code-analysis platform to a World Cup site, and I’m looking for an AI/ML or software engineering internship.
+          projects run from a code-analysis platform to a multimodal assistant, and I’m looking for an AI/ML or software engineering internship.
         </p>
         <h3>Virtual internships</h3>
         <dl className="internships">
@@ -297,10 +296,10 @@ export default function App() {
               <CodeCheck />
             </Project>
             <Project id="fifa">
-              <Screens />
+              <Screens shots={fifaShots} />
             </Project>
-            <Project id="pricing">
-              <Haggle />
+            <Project id="moni">
+              <Screens shots={moniShots} />
             </Project>
           </section>
           <Skills />
