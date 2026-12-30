@@ -19,6 +19,14 @@ React, TypeScript, Vite, Three.js and GSAP. The robot is modelled in code, so th
 - **Colours and layout:** `src/styles.css` (the colours are at the top)
 - **Robot:** `src/robot/createRobot.ts` (body) and `src/robot/faces.ts` (screen)
 
+## GitHub Pages version
+
+GitHub Pages serves the `docs/` folder at https://sahilpatil0008.github.io/sahil-portfolio/. After changing the site, rebuild that folder and commit it:
+
+    npm run build:pages
+
+To turn it on: Settings, Pages, Deploy from a branch, `main`, `/docs`, Save.
+
 ## Streamlit version
 
 `streamlit_app.py` shows the built site full-screen. After changing the site, rebuild the file it reads and commit it:

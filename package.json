@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode pages",
     "build:streamlit": "tsc --noEmit && vite build --mode streamlit",
     "preview": "vite preview"
   },
